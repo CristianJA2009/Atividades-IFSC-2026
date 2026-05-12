@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 24-04</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="home.html"><button>Home</button></a>
+    <h1>Animal</h1>
+    <form id="formAnimal">
+        <input type="text" id="raca" placeholder="Raça">
+        <input type="text" id="cor" placeholder="Cor">
+        <input type="number" id="idade" placeholder="Idade">
+        <label>Está ferido?</label>
+        <label>
+            <input type="radio" value="sim" name="feridas" required>Sim
+        </label>
+        <label>
+            <input type="radio" value="nao" name="feridas">Não
+        </label>
+        <label>Macho ou Fêmea?</label>
+        <label>
+            <input type="radio" value="macho" name="genero" required>Macho
+        </label>
+        <label>
+            <input type="radio" value="femea" name="genero">Fêmea
+        </label>
+        <button type="submit" id="bot">Cadastrar</button>
+    </form>
+    <div id="resultado" class="resultado"></div>
+    <script src="appAnimal.js"></script>
+</body>
+
+</html>

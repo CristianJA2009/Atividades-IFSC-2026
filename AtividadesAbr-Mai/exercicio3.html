@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 3-8</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Exercício 3-8</h1>
+    <form id="form">
+
+        <div class="divCenter">
+            <label><input type="text" placeholder="Nome" id="nome"><br></label>
+            <label><input type="text" placeholder="seuemail@gmail.com" id="email"><br></label>
+            <label><input type="password" placeholder="Senha" id="senha" min="5" required><br></label>
+            <input type="submit">
+            <div id="resultado"></div>
+        </div>
+
+    </form>
+
+    <button id="limpar">X</button>
+    
+    <div id="resultado1"><h4 id="quantidade"></h4></div>
+
+</body>
+
+<script src="script1.js"></script>
+
+</html>
+
+<!--
+    Ao clicar no botão:
+    • Pegue os valores dos campos usando getElementById
+        ◦ Nome
+        ◦ Email
+💡 Desafio:
+    • Mostrar os dados na tela 
+
+    Crie validações:
+    • Nome não pode estar vazio
+    • Email deve conter "@"
+    • Senha deve ter pelo menos 6 caracteres(Sintaxe: senha.lenght())
+
+    Transforme o formulário em um sistema:
+    • Cada envio adiciona um novo usuário na tela
+    • Mostrar lista de usuários cadastrados
+💡 Extra:
+    • Botão para remover usuário
+-->
