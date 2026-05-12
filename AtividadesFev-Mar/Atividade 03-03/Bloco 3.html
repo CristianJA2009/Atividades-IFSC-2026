@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 3 (DOM e Eventos)</title>
+</head>
+
+<body>
+
+    <button id="iniciar" onclick="iniciar()">Iniciar</button>
+    <p id="resultado">...</p>
+
+</body>
+
+
+<!--
+BLOCO 3 – Desafio Final
+Crie uma página que:
+- Tenha um botão 'Iniciar'
+- Peça nome e idade
+- Mostre: 'Olá, NOME. Você é CATEGORIA.'
+- Mude a cor do fundo de acordo com a idade:
+   Criança → amarelo
+   Adolescente → azul
+   Adulto → verde
+   Idoso → cinza
+-->
+
+</html>
+
+<script>
+
+    var nome = "";
+    var idade = "";
+
+    function iniciar() {
+        var nome = prompt("Digite seu nome")
+        var idade = prompt("Digite sua idade")
+
+        if (idade <= 0) {
+            var categoria = "Idade Inválida";
+        }
+        else if (idade > 0 && idade <= 12) {
+            var categoria = "Criança"
+            document.getElementById("resultado").textContent = "Olá, " + nome + ". Você tem " + idade + " de idade, sendo da categoria : " + categoria;
+            document.body.style.backgroundColor = "#F7D60F"
+        }
+        else if (idade > 12 && idade <= 18) {
+            var categoria = "Adolescente"
+            document.getElementById("resultado").textContent = "Olá, " + nome + ". Você tem " + idade + " de idade, sendo da categoria : " + categoria;
+            document.body.style.backgroundColor = "#191185";
+        }
+        else if (idade > 18 && idade < 60) {
+            var categoria = "Adulto"
+            document.getElementById("resultado").textContent = "Olá, " + nome + ". Você tem " + idade + " de idade, sendo da categoria : " + categoria;
+            document.body.style.backgroundColor = "#118513"
+        }
+        else if (idade >= 60) {
+            var categoria = "Idoso"
+            document.getElementById("resultado").textContent = "Olá, " + nome + ". Você tem " + idade + " de idade, sendo da categoria : " + categoria;
+            document.body.style.backgroundColor = "#6C7B80"
+        }
+    }
+
+</script>
+
+<style>
+
+* {
+    font-family: monospace;
+    transition: all ease 0.3s;
+}
+body {
+    margin: 50px;
+}
+button {
+    width: 10%;
+    margin: auto;
+    display: block;
+    background-color: skyblue;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+button:hover {
+    background-color: rgb(75, 181, 223);
+    cursor: pointer;
+}
+p {
+    text-align: center;
+    background-color: white;
+    padding : 2px;
+    border-radius: 5px;
+}
+
+</style>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios Botão</title>
+</head>
+
+<body>
+
+    <p id="mensagem">...</p>
+    <button id="botao">Clique me!</button>
+    <hr>
+
+    <button id="botao2">Clique me!</button>
+    <hr>
+
+    <button id="botao3">Passe o mouse!</button>
+    <hr>
+
+    <button id="botao4">Clique me!</button>
+    <p id="mensagem2">...</p>
+    <hr>
+
+    <button id="botao5">Processar!</button>
+    <p id="mensagem3">...</p>
+    <hr>
+
+    <button id="botao6">Clique me!</button>
+    <hr>
+
+</body>
+
+</html>
+
+<!--
+
+Crie um botão que:
+
+Ao clicar, exiba a mensagem:
+ “Olá, você clicou!”
+
+Modifique o exercício anterior:
+
+Ao clicar, o botão deve desaparecer
+
+Crie um botão que:
+
+Ao clicar, desapareça
+Após 3 segundos, reapareça
+
+
+Crie um botão que:
+
+Ao passar o cursor do mouse, mude a cor para azul
+Ao retirar o cursor do mouse, volte para branco
+
+
+Crie um botão que:
+
+Ao clicar, exiba uma mensagem
+Após 5 segundos, a mensagem desapareça
+
+
+Crie um botão que:
+
+Ao clicar:
+desaparece
+aparece a mensagem: “Processando...”
+depois de 4 segundos:
+o botão volta
+a mensagem muda para: “Finalizado!”
+
+
+Crie um botão que:
+
+Ao passar o cursor do mouse:
+muda para fundo do botão preto e texto branco
+
+Ao clicar:
+desaparece por 2 segundos
+
+
+
+-->
+
+<script>
+
+    const botao1 = document.getElementById("botao")
+
+
+    botao1.addEventListener("click", function () {
+        botao1.style.display = "none";
+        document.getElementById("mensagem").textContent = "Você clicou no botão!"
+
+    })
+
+    const botao2 = document.getElementById("botao2")
+
+    botao2.addEventListener("click", function () {
+        botao2.style.display = "none"
+        setTimeout(() => {
+            botao2.style.display = "block";
+        }, 2000);
+    })
+
+    const botao3 = document.getElementById("botao3")
+
+    botao3.addEventListener("mouseover", function () {
+        botao3.style.backgroundColor = "blue"
+        botao3.style.color = "white"
+    })
+
+    botao3.addEventListener("mouseout", function () {
+        botao3.style.backgroundColor = "white"
+        botao3.style.color = "black"
+    })
+
+    const botao4 = document.getElementById("botao4")
+
+    botao4.addEventListener("click", function () {
+        document.getElementById("mensagem2").textContent = "Olá, aparecerei por 5 segundos."
+        setTimeout(() => {
+            document.getElementById("mensagem2").textContent = "..."
+        }, 5000);
+    })
+
+    const botao5 = document.getElementById("botao5")
+
+    botao5.addEventListener("click", function () {
+        botao5.style.display = "none"
+        document.getElementById("mensagem3").textContent = "Processando..."
+        setTimeout(() => {
+            botao5.style.display = "block"
+            document.getElementById("mensagem3").textContent = "Finalizado!"
+        }, 4000);
+    })
+
+    const botao6 = document.getElementById("botao6")
+
+    botao6.addEventListener("mouseover", function () {
+        botao6.style.backgroundColor = "black"
+        botao6.style.color = "white"
+    })
+
+    botao6.addEventListener("mouseout", function () {
+        botao6.style.backgroundColor = ""
+        botao6.style.color = "black"
+    })
+
+    botao6.addEventListener("click", function () {
+        botao6.style.display = "none"
+        setTimeout(() => {
+            botao6.style.display = "block"
+        }, 2000);
+    })
+
+</script>
+
+<style>
+    * {
+        font-family: georgia;
+        border-radius: 5px;
+        text-align: center;
+        transition: all ease 0.3s;
+    }
+
+    body {
+        margin: 20px;
+    }
+
+    button:hover {
+        background-color: lightgray;
+        cursor: pointer;
+    }
+
+    button {
+        display: block;
+        padding: 5px;
+        margin: auto;
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+
+    p {
+        border: 2px solid lightgray;
+        padding: 5px;
+        width: 250px;
+        margin: auto;
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+</style>

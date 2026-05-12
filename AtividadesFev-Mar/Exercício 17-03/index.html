@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Adicionais</title>
+</head>
+
+<body>
+
+    <button id="botao">Clique!</button>
+    <p id="mensagem"></p>
+
+</body>
+
+</html>
+
+<script>
+
+    const botao1 = document.getElementById("botao")
+
+
+    botao1.addEventListener("click", function () {
+        botao1.style.display = "none";
+        document.getElementById("mensagem").textContent = "Você clicou no botão!!"
+        setTimeout(() => {
+            botao1.style.display = ""
+            document.getElementById("mensagem").textContent = ""
+        }, 2000);
+
+    })
+
+    botao1.addEventListener("mouseover", function () {
+        botao1.style.backgroundColor = "lightgray"
+        botao1.style.borderRadius = "5px"
+        botao1.style.border = "1px solid black"
+    })
+
+    botao1.addEventListener("mouseout", function () {
+        botao1.style.backgroundColor = ""
+        botao1.style.borderRadius = ""
+        botao1.style.border = ""
+    })
+
+
+</script>
+
+<style>
+
+</style>

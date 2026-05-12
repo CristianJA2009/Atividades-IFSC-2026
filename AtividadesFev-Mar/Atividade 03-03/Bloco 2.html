@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 2 (DOM e Eventos)</title>
+</head>
+
+<body>
+
+    <button id="botao">Aperte</button>
+    <p id="mensagem2"></p>
+    <p id="mensagem"></p>
+    <p id="mensagem3"></p>
+    <br><br>
+    <h3>Digite sua idade</h3>
+    <div>
+        <input id="idade" type="number" min="0">
+        <button id="idadeResultado" onclick="obterIdade()">Enviar</button>
+    </div>
+    <h3 id="resultado">...</h3>
+    <h3 id="resultado2"></h3>
+
+</body>
+
+</html>
+
+<!--
+BLOCO 2 – Interação com o Usuário
+ Crie um botão que peça ao usuário uma cor usando prompt() e altere o fundo da página.
+ Após mudar a cor, pergunte: 'Deseja mudar novamente?'. Se o usuário digitar 'SIM', pedir outra cor.
+ Crie um input de idade que mostre  a categoria:
+- Menor que 12: Criança
+- 12 a 17: Adolescente
+- 18 a 59: Adulto
+- 60 ou mais: Idoso
+-->
+
+<script>
+
+    x = "";
+    y = "";
+    z = "";
+
+    document.getElementById("mensagem").textContent = "Y : " + y;
+    document.getElementById("mensagem2").textContent = "X : " + x;
+    document.getElementById("mensagem3").textContent = "Z : " + z;
+
+    document.getElementById("botao").addEventListener("click", function () {
+
+        if (y == 0) {
+            var x = prompt("Escolha uma cor em inglês.")
+            document.body.style.backgroundColor = x;
+            y += 1;
+            document.getElementById("mensagem").textContent = "Y : " + y;
+            document.getElementById("mensagem2").textContent = "X : " + x;
+        }
+        else {
+            var z = prompt("Mudar novamente?").toLowerCase()
+            document.getElementById("mensagem3").textContent = "Z : " + z;
+            if (y == 1 && z == "sim") {
+                var x = prompt("Escolha uma cor em inglês.")
+                document.body.style.backgroundColor = x;
+            }
+            else {
+
+            }
+        }
+    })
+
+    function obterIdade() {
+        console.log("obterIdade()")
+        const idadeDigitada = document.getElementById("idade");
+        const idadeValor = idadeDigitada.value;
+        document.getElementById("resultado").textContent = "Idade : " + idadeValor;
+        if (idadeValor <= 0) {
+            document.getElementById("resultado2").textContent = "Digito Inválido";
+        }
+        else if (idadeValor > 0 && idadeValor <= 12) {
+            document.getElementById("resultado2").textContent = "Criança"
+        }
+        else if (idadeValor > 12 && idadeValor <= 18) {
+            document.getElementById("resultado2").textContent = "Adolescente"
+        }
+        else if (idadeValor > 18 && idadeValor <= 59) {
+            document.getElementById("resultado2").textContent = "Adulto"
+        }
+        else if (idadeValor >= 60) {
+            document.getElementById("resultado2").textContent = "Idoso"
+        }
+        else {
+            document.getElementById("resultado2").textContent = "Digito Inválido"
+        }
+        }
+
+</script>
+
+<style>
+    * {
+        font-family: monospace;
+    }
+    body {
+        margin: 50px;
+    }
+    button {
+        padding: 10px;
+        font-size: 25px;
+        width: 25%;
+        margin: auto;
+        display: block;
+        background-color: lightblue;
+        border: none;
+        border-radius: 5px;
+    }
+
+    h3 {
+        background-color: white;
+        width: 25%;
+        padding: 5px;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        cursor: pointer;
+        background-color: skyblue;
+    }
+
+    p {
+        background-color: white;
+        font-size: 15px;
+        padding: 5px;
+        border-radius: 5px;
+        width: 10%;
+        box-shadow: 2px 2px 5px lightslategray;
+    }
+
+    input {
+        margin: auto;
+        display: block;
+    }
+
+    div {
+        background-color: white;
+        font-size: 15px;
+        padding: 5px;
+        border-radius: 5px;
+        width: 50%;
+        height: 50px;
+        box-shadow: 2px 2px 5px lightslategray;
+        display: flex;
+        justify-content: center;
+    }
+</style>

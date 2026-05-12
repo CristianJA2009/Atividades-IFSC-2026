@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 1 (DOM e Eventos)</title>
+</head>
+
+<body>
+
+    <button id="botao1">Clique!</button>
+    <p id="mensagem">...</p>
+    <button id="botao2">Clique também!</button>
+
+</body>
+
+ <!-- 
+ BLOCO 1 – Eventos de Clique
+ Crie um botão que, ao ser clicado, mostre no <p> a mensagem: 'Você clicou no botão!'. (Faça uma usando alert e outra não utilizando).
+ Faça o botão alternar a cor de fundo entre azul e branco usando apenas if/else.
+ -->
+
+</html>
+
+<script>
+
+    x = 0;
+
+    document.getElementById("botao1").addEventListener("click", function () {
+        x += 1;
+        document.getElementById("mensagem").textContent = "Você clicou no botão!";
+        y = x % 2
+        if (y == 0) {
+            document.body.style.backgroundColor = "white";
+        }
+        else if (x != 0) {
+            document.body.style.backgroundColor = "blue";
+        }
+    }
+    )
+    document.getElementById("botao1").addEventListener("mouseout", function () {
+        document.getElementById("mensagem").textContent = "..."
+    }
+    )
+    document.getElementById("botao2").addEventListener("click", function () {
+        x += 1;
+        y = x % 2
+        alert("Você clicou no botão!")
+        if (y == 0) {
+            document.body.style.backgroundColor = "white";
+        }
+        else if (x != 0) {
+            document.body.style.backgroundColor = "blue";
+        }
+    }
+    )
+
+
+
+</script>
+
+<style>
+    * {
+        font-family: monospace;
+        transition: all ease 0.3s;
+    }
+
+    button {
+        margin: auto;
+        display: block;
+        text-align: center;
+        margin-top: 30px;
+        background-color: darkblue;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        cursor: pointer;
+        background-color: rgb(0, 0, 227);
+        border: 1px solid darkblue
+    }
+
+    p {
+        margin: auto;
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        background-color: lightskyblue;
+        width: 25%;
+        padding: 10px;
+        border-radius: 5px;
+    }
+</style>

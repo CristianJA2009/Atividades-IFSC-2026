@@ -1,0 +1,48 @@
+* {
+    font-family: cambria;
+    transition: all ease 0.3s;
+}
+
+form {
+    width: 800px;
+    margin: auto;
+    border: 2px solid lightgray;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 3px 3px 10px gray;
+    margin-top: 10%;
+}
+
+input, button {
+    margin: auto;
+    display: block;
+    font-size: 20px;
+    padding: 2px;
+}
+
+button {
+    width: 50%;
+    background-color: green;
+    color: white;
+    border: none;
+    border: 2px solid darkgreen;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: darkgreen;
+    cursor: pointer;
+}
+
+p {
+    background-color: darkblue;
+    padding: 10px;
+    color: white;
+    width: 25%;
+    border: none;
+    border-radius: 10px;
+}
+
+p:hover {
+    background-color: rgb(0, 0, 80);
+}
